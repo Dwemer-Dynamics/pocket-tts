@@ -11,4 +11,4 @@ common=(--quiet --python-version 3.11 --python-platform x86_64-manylinux_2_28 --
 for channel in cu130 cpu; do
     "$uv" pip compile "${common[@]}" --torch-backend "$channel" pyproject.toml -o "locks/$channel.txt"
 done
-"$uv" pip compile "${common[@]}" --torch-backend cu128 --constraints locks/cu128-constraints.txt pyproject.toml -o locks/cu128.txt
+"$uv" pip compile "${common[@]}" --torch-backend cu128 --constraints locks/cu128.constraints pyproject.toml -o locks/cu128.txt
