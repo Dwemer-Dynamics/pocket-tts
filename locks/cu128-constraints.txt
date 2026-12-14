@@ -1,0 +1,2 @@
+# The last PyTorch release with cu128 wheels, as the earlier installer pinned.
+torch==2.11.0

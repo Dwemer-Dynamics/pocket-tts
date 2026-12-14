@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "pockettts",
+  "name": "Pocket-TTS (CPU / Python)",
+  "python": "3.11",
+  "venv": "venv",
+  "variants": {
+    "cu130": {"lock": "locks/cu130.txt"},
+    "cu128": {"lock": "locks/cu128.txt"},
+    "cpu": {"lock": "locks/cpu.txt"}
+  },
+  "package": true,
+  "modes": {
+    "gpu": {"start": "start-gpu.sh", "variants": ["cu130", "cu128"]},
+    "cpu": {"start": "start-cpu.sh", "variants": ["cpu"]}
+  },
+  "default_mode": {"gpu": "cpu", "cpu": "cpu"},
+  "smoke": ["scripts/ddistro_smoke.py"],
+  "port": 8024,
+  "port_file": ".dwemerdistro-port",
+  "legacy_port": 8020,
+  "health": "/health",
+  "data": ["voices"]
+}
