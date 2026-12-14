@@ -134,7 +134,7 @@ pytorch_gpu_available() {
 
     [ -r /var/lib/dwemerdistro/cuda-selection.env ] || return 1
     grep -qx 'CUDA_PYTORCH_SUPPORTED=1' /var/lib/dwemerdistro/cuda-selection.env || return 1
-    cuda_home="$(sed -n 's|^CUDA_HOME=\(/usr/local/cuda-\(12\.8\|13\.0\)\)$|\1|p' /var/lib/dwemerdistro/cuda-selection.env | head -n 1)"
+    cuda_home="$(sed -n 's#^CUDA_HOME=\(/usr/local/cuda-\(12\.8\|13\.0\|13\.1\)\)$#\1#p' /var/lib/dwemerdistro/cuda-selection.env | head -n 1)"
     [ -n "$cuda_home" ] && [ -x "$cuda_home/bin/nvcc" ]
 }
 
